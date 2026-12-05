@@ -1,6 +1,7 @@
 {
   "name": "car-rental-platform",
   "version": "1.0.0",
+  "type": "module",
   "description": "Team Git and CI/CD Car Rental Project",
   "scripts": {
     "lint:html": "html-validate \"**/*.html\"",

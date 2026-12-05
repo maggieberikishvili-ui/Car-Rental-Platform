@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORENT - Payment &amp;amp; Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">MORENT</a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" aria-label="Favorites">♥</button>
+        <button type="button" class="icon-btn" aria-label="Notifications">🔔</button>
+        <button type="button" class="icon-btn" aria-label="Settings">⚙️</button>
+        <img src="assets/images/avatar.png" alt="User profile" class="user-avatar">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Payment Content -->
+  <main class="payment-main">
+    <div class="container payment-grid">
+      
+      <!-- Left Column: Forms -->
+      <div class="payment-forms">
+        
+        <!-- Step 1: Billing Info -->
+        <section class="form-card">
+          <div class="card-header">
+            <div>
+              <h2>Billing Info</h2>
+              <p>Please enter your billing info</p>
+            </div>
+            <span class="step-indicator">Step 1 of 4</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billing-name">Name</label>
+              <input type="text" id="billing-name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="billing-phone">Phone Number</label>
+              <input type="tel" id="billing-phone" placeholder="Phone number">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billing-address">Address</label>
+              <input type="text" id="billing-address" placeholder="Address">
+            </div>
+            <div class="form-group">
+              <label for="billing-city">Town / City</label>
+              <input type="text" id="billing-city" placeholder="Town or city">
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Rental Info -->
+        <section class="form-card">
+          <div class="card-header">
+            <div>
+              <h2>Rental Info</h2>
+              <p>Please select your rental date</p>
+            </div>
+            <span class="step-indicator">Step 2 of 4</span>
+          </div>
+
+          <!-- Pick-Up -->
+          <div class="rental-subsection">
+            <div class="radio-title">
+              <span class="dot-outer"><span class="dot-inner"></span></span>
+              <h3>Pick - Up</h3>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickup-location">Locations</label>
+                <select id="pickup-location">
+                  <option value="" disabled selected>Select your city</option>
+                  <option value="tbilisi">Tbilisi</option>
+                  <option value="batumi">Batumi</option>
+                  <option value="kutaisi">Kutaisi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pickup-date">Date</label>
+                <input type="date" id="pickup-date">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickup-time">Time</label>
+                <input type="time" id="pickup-time">
+              </div>
+            </div>
+          </div>
+
+          <!-- Drop-Off -->
+          <div class="rental-subsection">
+            <div class="radio-title">
+              <span class="dot-outer dot-light"><span class="dot-inner"></span></span>
+              <h3>Drop - Off</h3>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dropoff-location">Locations</label>
+                <select id="dropoff-location">
+                  <option value="" disabled selected>Select your city</option>
+                  <option value="tbilisi">Tbilisi</option>
+                  <option value="batumi">Batumi</option>
+                  <option value="kutaisi">Kutaisi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="dropoff-date">Date</label>
+                <input type="date" id="dropoff-date">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dropoff-time">Time</label>
+                <input type="time" id="dropoff-time">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Payment Method -->
+        <section class="form-card">
+          <div class="card-header">
+            <div>
+              <h2>Payment Method</h2>
+              <p>Please enter your payment method</p>
+            </div>
+            <span class="step-indicator">Step 3 of 4</span>
+          </div>
+
+          <!-- Credit Card Option (Active) -->
+          <div class="payment-box active">
+            <div class="payment-box-header">
+              <label class="radio-label">
+                <input type="radio" name="payment_method" value="credit_card" checked>
+                <span>Credit Card</span>
+              </label>
+              <div class="payment-logos">
+                <span class="badge-visa">VISA</span>
+                <span class="badge-mc">MC</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="Card number" class="input-white">
+              </div>
+              <div class="form-group">
+                <label for="card-date">Expiration Date</label>
+                <input type="text" id="card-date" placeholder="DD / MM / YY" class="input-white">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-holder">Card Holder</label>
+                <input type="text" id="card-holder" placeholder="Card holder" class="input-white">
+              </div>
+              <div class="form-group">
+                <label for="card-cvc">CVC</label>
+                <input type="text" id="card-cvc" placeholder="CVC" class="input-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- PayPal Option -->
+          <div class="payment-box">
+            <div class="payment-box-header">
+              <label class="radio-label">
+                <input type="radio" name="payment_method" value="paypal">
+                <span>PayPal</span>
+              </label>
+              <span class="badge-paypal">PayPal</span>
+            </div>
+          </div>
+
+          <!-- Bitcoin Option -->
+          <div class="payment-box">
+            <div class="payment-box-header">
+              <label class="radio-label">
+                <input type="radio" name="payment_method" value="bitcoin">
+                <span>Bitcoin</span>
+              </label>
+              <span class="badge-btc">Bitcoin</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 4: Confirmation -->
+        <section class="form-card">
+          <div class="card-header">
+            <div>
+              <h2>Confirmation</h2>
+              <p>We are getting to the end. Just few clicks and your rental is ready!</p>
+            </div>
+            <span class="step-indicator">Step 4 of 4</span>
+          </div>
+
+          <div class="checkbox-group">
+            <label class="checkbox-box">
+              <input type="checkbox" required>
+              <span>I agree with sending an Marketing and newsletter emails. No spam, promissed!</span>
+            </label>
+            <label class="checkbox-box">
+              <input type="checkbox" required>
+              <span>I agree with our terms and conditions and privacy policy.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Rent Now</button>
+
+          <div class="security-notice">
+            <div class="shield-icon">🛡️</div>
+            <h4>All your data are safe</h4>
+            <p>We are using the most advanced security to provide you the best experience ever.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Rental Summary -->
+      <aside class="rental-summary">
+        <div class="summary-card">
+          <div class="summary-header">
+            <h2>Rental Summary</h2>
+            <p>Prices may change depending on the length of the rental and the price of your rental car.</p>
+          </div>
+
+          <div class="car-preview">
+            <div class="car-thumb">
+              <img src="assets/images/nissan-gtr.png" alt="Nissan GT-R">
+            </div>
+            <div class="car-meta">
+              <h3>Nissan GT - R</h3>
+              <div class="rating">
+                <span class="stars">★★★★☆</span>
+                <span class="reviews">440+ Reviewer</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>Subtotal</span>
+              <strong>$80.00</strong>
+            </div>
+            <div class="price-row">
+              <span>Tax</span>
+              <strong>$0</strong>
+            </div>
+          </div>
+
+          <div class="promo-code">
+            <input type="text" placeholder="Apply promo code">
+            <button type="button">Apply now</button>
+          </div>
+
+          <div class="total-price-row">
+            <div>
+              <h4>Total Rental Price</h4>
+              <p>Overall price and includes rental discount</p>
+            </div>
+            <span class="total-amount">$80.00</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">MORENT</a>
+          <p>Our vision is to provide convenience and help increase your sales business.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+              <li><a href="#">How it works</a></li>
+              <li><a href="#">Featured</a></li>
+              <li><a href="#">Partnership</a></li>
+              <li><a href="#">Business Relation</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Community</h4>
+            <ul>
+              <li><a href="#">Events</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Podcast</a></li>
+              <li><a href="#">Invite a friend</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Socials</h4>
+            <ul>
+              <li><a href="#">Discord</a></li>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">Twitter</a></li>
+              <li><a href="#">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="footer-bottom">
+        <p>©2022 MORENT. All rights reserved</p>
+        <div class="legal-links">
+          <a href="#">Privacy &amp; Policy</a>
+          <a href="#">Terms &amp; Condition</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
