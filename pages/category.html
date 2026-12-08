@@ -1,13 +1,774 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>categories</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORENT — Car Listing &amp; Category</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
 </head>
+<body class="category-page">
+  <header class="site-header category-header">
+    <div class="container category-header-inner">
+      <div class="category-header-top">
+        <button type="button" class="category-menu-btn" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <img src="../images/icons/menu.svg" alt="" width="24" height="24">
+        </button>
 
-<body>
-    
+        <a href="../index.html" class="brand-logo" aria-label="MORENT Home">
+          <img src="../images/Logo.svg" alt="MORENT logo" width="131" height="25">
+        </a>
+
+        <form class="category-search" id="category-search-form" action="category.html" method="get">
+          <button type="submit" class="category-search-submit" aria-label="Search cars">
+            <img src="../images/icons/search.svg" alt="" class="category-search-icon" width="24" height="24">
+          </button>
+          <label for="category-search-input" class="sr-only">Search cars</label>
+          <input id="category-search-input" name="q" type="search" placeholder="Search something here">
+          <button type="button" class="category-search-filter-btn" id="filter-toggle-btn" aria-label="Toggle filters" aria-expanded="false">
+            <img src="../images/icons/filter.svg" alt="" width="24" height="24">
+          </button>
+        </form>
+
+        <nav class="main-nav category-nav" id="category-nav" aria-label="Main navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="category.html" class="nav-link active">Cars</a>
+          <a href="detail.html" class="nav-link">Details</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+        </nav>
+
+        <div class="header-actions category-actions">
+          <button type="button" class="category-icon-circle" aria-label="Favorites">
+            <img src="../images/icons/nav-heart.svg" alt="" width="24" height="24">
+          </button>
+          <button type="button" class="category-icon-circle category-icon-circle--notif" aria-label="Notifications">
+            <img src="../images/icons/nav-bell.svg" alt="" width="24" height="24">
+            <span class="category-notif-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-icon-circle" aria-label="Settings">
+            <img src="../images/icons/nav-settings.svg" alt="" width="24" height="24">
+          </button>
+          <a href="dashboard.html" class="category-avatar-link" aria-label="User profile">
+            <img src="../images/avatar.png" alt="User profile" class="user-avatar" width="44" height="44">
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="category-shell">
+    <div class="category-layout">
+      <aside class="category-sidebar" id="filter-sidebar" aria-label="Car filters">
+        <div class="category-sidebar-header">
+          <h2>Filters</h2>
+          <button type="button" class="category-reset-btn" id="reset-filters-btn">Reset</button>
+        </div>
+
+        <section class="filter-group" aria-labelledby="filter-type-heading">
+          <h3 id="filter-type-heading" class="filter-title">TYPE</h3>
+          <ul class="filter-list">
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="type" value="Sport" checked>
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">Sport</span>
+                <span class="filter-count">(10)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="type" value="SUV" checked>
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">SUV</span>
+                <span class="filter-count">(12)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="type" value="MPV">
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">MPV</span>
+                <span class="filter-count">(16)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="type" value="Sedan">
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">Sedan</span>
+                <span class="filter-count">(20)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="type" value="Coupe">
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">Coupe</span>
+                <span class="filter-count">(14)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="type" value="Hatchback">
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">Hatchback</span>
+                <span class="filter-count">(14)</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+
+        <section class="filter-group" aria-labelledby="filter-capacity-heading">
+          <h3 id="filter-capacity-heading" class="filter-title">CAPACITY</h3>
+          <ul class="filter-list">
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="capacity" value="2" checked>
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">2 Person</span>
+                <span class="filter-count">(10)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="capacity" value="4">
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">4 Person</span>
+                <span class="filter-count">(14)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="capacity" value="6">
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">6 Person</span>
+                <span class="filter-count">(12)</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox">
+                <input type="checkbox" data-filter-group="capacity" value="8" checked>
+                <span class="filter-checkbox-box" aria-hidden="true"></span>
+                <span class="filter-label">8 or More</span>
+                <span class="filter-count">(16)</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+
+        <section class="filter-group" aria-labelledby="filter-price-heading">
+          <h3 id="filter-price-heading" class="filter-title">PRICE</h3>
+          <div class="price-slider-wrap">
+            <label for="max-price-range" class="sr-only">Maximum price per day</label>
+            <input type="range" id="max-price-range" class="price-range-input" min="50" max="150" step="1" value="100">
+            <p class="price-max-label">Max. <span id="max-price-value">$100.00</span></p>
+          </div>
+        </section>
+      </aside>
+
+      <div class="category-content">
+        <h1 class="sr-only">Car Catalog &amp; Category Filtering</h1>
+
+        <section class="category-booking" aria-label="Pick-Up and Drop-Off filter">
+          <div class="category-booking-form" id="booking-filter-form">
+            <div class="category-booking-card">
+              <div class="category-booking-title">
+                <img src="../images/icons/mark-pickup.svg" alt="" width="16" height="16">
+                <h2>Pick - Up</h2>
+              </div>
+              <div class="category-booking-fields">
+                <div class="category-booking-field">
+                  <label for="pickup-location">Locations</label>
+                  <div class="category-select-wrap">
+                    <select id="pickup-location" name="pickup_location">
+                      <option value="">Select your city</option>
+                      <option value="semarang">Semarang</option>
+                      <option value="tbilisi">Tbilisi</option>
+                      <option value="batumi">Batumi</option>
+                      <option value="kutaisi">Kutaisi</option>
+                    </select>
+                    <img src="../images/icons/arrow-down.svg" alt="" class="category-select-arrow" width="14" height="14">
+                  </div>
+                </div>
+
+                <div class="category-booking-divider" aria-hidden="true"></div>
+
+                <div class="category-booking-field">
+                  <label for="pickup-date">Date</label>
+                  <div class="category-select-wrap">
+                    <select id="pickup-date" name="pickup_date">
+                      <option value="">Select your date</option>
+                      <option value="2022-07-20">20 July 2022</option>
+                      <option value="2022-07-21">21 July 2022</option>
+                      <option value="2022-07-22">22 July 2022</option>
+                    </select>
+                    <img src="../images/icons/arrow-down.svg" alt="" class="category-select-arrow" width="14" height="14">
+                  </div>
+                </div>
+
+                <div class="category-booking-divider" aria-hidden="true"></div>
+
+                <div class="category-booking-field">
+                  <label for="pickup-time">Time</label>
+                  <div class="category-select-wrap">
+                    <select id="pickup-time" name="pickup_time">
+                      <option value="">Select your time</option>
+                      <option value="07:00">07.00</option>
+                      <option value="09:00">09.00</option>
+                      <option value="12:00">12.00</option>
+                      <option value="18:00">18.00</option>
+                    </select>
+                    <img src="../images/icons/arrow-down.svg" alt="" class="category-select-arrow" width="14" height="14">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="category-swap-btn" id="swap-locations-btn" aria-label="Swap Pick-Up and Drop-Off details">
+              <img src="../images/icons/swap.svg" alt="" width="20" height="18">
+            </button>
+
+            <div class="category-booking-card">
+              <div class="category-booking-title">
+                <img src="../images/icons/mark-dropoff.svg" alt="" width="16" height="16">
+                <h2>Drop - Off</h2>
+              </div>
+              <div class="category-booking-fields">
+                <div class="category-booking-field">
+                  <label for="dropoff-location">Locations</label>
+                  <div class="category-select-wrap">
+                    <select id="dropoff-location" name="dropoff_location">
+                      <option value="">Select your city</option>
+                      <option value="semarang">Semarang</option>
+                      <option value="tbilisi">Tbilisi</option>
+                      <option value="batumi">Batumi</option>
+                      <option value="kutaisi">Kutaisi</option>
+                    </select>
+                    <img src="../images/icons/arrow-down.svg" alt="" class="category-select-arrow" width="14" height="14">
+                  </div>
+                </div>
+
+                <div class="category-booking-divider" aria-hidden="true"></div>
+
+                <div class="category-booking-field">
+                  <label for="dropoff-date">Date</label>
+                  <div class="category-select-wrap">
+                    <select id="dropoff-date" name="dropoff_date">
+                      <option value="">Select your date</option>
+                      <option value="2022-07-21">21 July 2022</option>
+                      <option value="2022-07-22">22 July 2022</option>
+                      <option value="2022-07-23">23 July 2022</option>
+                    </select>
+                    <img src="../images/icons/arrow-down.svg" alt="" class="category-select-arrow" width="14" height="14">
+                  </div>
+                </div>
+
+                <div class="category-booking-divider" aria-hidden="true"></div>
+
+                <div class="category-booking-field">
+                  <label for="dropoff-time">Time</label>
+                  <div class="category-select-wrap">
+                    <select id="dropoff-time" name="dropoff_time">
+                      <option value="">Select your time</option>
+                      <option value="01:00">01.00</option>
+                      <option value="09:00">09.00</option>
+                      <option value="14:00">14.00</option>
+                      <option value="20:00">20.00</option>
+                    </select>
+                    <img src="../images/icons/arrow-down.svg" alt="" class="category-select-arrow" width="14" height="14">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Car catalog">
+          <div class="category-grid" id="car-catalog-grid">
+            <article class="category-card" data-type="Sport" data-capacity="2" data-price="99">
+              <div class="category-card-head">
+                <div>
+                  <h3>Koenigsegg</h3>
+                  <p class="category-card-type">Sport</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Remove Koenigsegg from favorites" aria-pressed="true">
+                  <img src="../images/icons/heart-filled.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/koenigsegg.png" alt="Koenigsegg Sport car" class="category-car-img" width="272" height="84">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>90L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>2 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$99.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="Sport" data-capacity="2" data-price="80">
+              <div class="category-card-head">
+                <div>
+                  <h3>Nissan GT - R</h3>
+                  <p class="category-card-type">Sport</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add Nissan GT - R to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/nissan-gtr.png" alt="Nissan GT-R Sport car" class="category-car-img" width="228" height="72">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>80L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>2 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$80.00/</strong> day</p>
+                  <p class="category-card-old-price">$100.00</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="Sport" data-capacity="4" data-price="96">
+              <div class="category-card-head">
+                <div>
+                  <h3>Rolls-Royce</h3>
+                  <p class="category-card-type">Sport</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add Rolls-Royce to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/rolls-royce.png" alt="Rolls-Royce luxury convertible" class="category-car-img" width="244" height="76">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>70L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>4 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$96.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="SUV" data-capacity="6" data-price="72">
+              <div class="category-card-head">
+                <div>
+                  <h3>All New Rush</h3>
+                  <p class="category-card-type">SUV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add All New Rush to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/all-new-rush.png" alt="All New Rush SUV" class="category-car-img" width="252" height="112">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>70L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>6 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$72.00/</strong> day</p>
+                  <p class="category-card-old-price">$80.00</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="SUV" data-capacity="6" data-price="80">
+              <div class="category-card-head">
+                <div>
+                  <h3>CR - V</h3>
+                  <p class="category-card-type">SUV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Remove CR - V from favorites" aria-pressed="true">
+                  <img src="../images/icons/heart-filled.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/crv-brown.png" alt="Honda CR-V brown SUV" class="category-car-img" width="254" height="102">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>80L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>6 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$80.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="SUV" data-capacity="6" data-price="74">
+              <div class="category-card-head">
+                <div>
+                  <h3>All New Terios</h3>
+                  <p class="category-card-type">SUV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add All New Terios to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/all-new-terios.png" alt="All New Terios SUV" class="category-car-img" width="252" height="112">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>90L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>6 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$74.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="Hatchback" data-capacity="4" data-price="76">
+              <div class="category-card-head">
+                <div>
+                  <h3>MG ZX Exclusive</h3>
+                  <p class="category-card-type">Hatchback</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add MG ZX Exclusive to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/mg-zx-blue.png" alt="MG ZX Exclusive blue hatchback" class="category-car-img" width="264" height="108">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>70L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Electric</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>4 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$76.00/</strong> day</p>
+                  <p class="category-card-old-price">$80.00</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="SUV" data-capacity="6" data-price="80">
+              <div class="category-card-head">
+                <div>
+                  <h3>New MG ZS</h3>
+                  <p class="category-card-type">SUV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add New MG ZS to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/new-mg-zs-white.png" alt="New MG ZS white SUV" class="category-car-img" width="264" height="108">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>80L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>6 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$80.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card" data-type="Hatchback" data-capacity="4" data-price="74">
+              <div class="category-card-head">
+                <div>
+                  <h3>MG ZX Excite</h3>
+                  <p class="category-card-type">Hatchback</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Remove MG ZX Excite from favorites" aria-pressed="true">
+                  <img src="../images/icons/heart-filled.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/mg-zx-blue.png" alt="MG ZX Excite blue hatchback" class="category-car-img" width="264" height="108">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>90L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Electric</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>4 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$74.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card is-extra-hidden" data-type="SUV" data-capacity="6" data-price="80" hidden>
+              <div class="category-card-head">
+                <div>
+                  <h3>CR - V Black</h3>
+                  <p class="category-card-type">SUV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add CR - V Black to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/crv-black.png" alt="CR-V Black SUV" class="category-car-img" width="264" height="108">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>80L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>6 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$80.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card is-extra-hidden" data-type="SUV" data-capacity="6" data-price="80" hidden>
+              <div class="category-card-head">
+                <div>
+                  <h3>New MG ZS Silver</h3>
+                  <p class="category-card-type">SUV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add New MG ZS Silver to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/new-mg-zs-silver.png" alt="New MG ZS Silver SUV" class="category-car-img" width="264" height="108">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>80L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>6 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$80.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+
+            <article class="category-card is-extra-hidden" data-type="MPV" data-capacity="8" data-price="90" hidden>
+              <div class="category-card-head">
+                <div>
+                  <h3>Family Tour MPV</h3>
+                  <p class="category-card-type">MPV</p>
+                </div>
+                <button type="button" class="category-fav-btn" aria-label="Add Family Tour MPV to favorites" aria-pressed="false">
+                  <img src="../images/icons/heart-outline.svg" alt="" width="24" height="24">
+                </button>
+              </div>
+              <div class="category-card-media">
+                <img src="../images/all-new-terios.png" alt="Family Tour MPV" class="category-car-img" width="252" height="112">
+              </div>
+              <ul class="category-card-specs">
+                <li>
+                  <img src="../images/icons/gas-station.svg" alt="" width="24" height="24">
+                  <span>90L</span>
+                </li>
+                <li>
+                  <img src="../images/icons/transmission.svg" alt="" width="24" height="24">
+                  <span>Manual</span>
+                </li>
+                <li>
+                  <img src="../images/icons/users.svg" alt="" width="24" height="24">
+                  <span>8 People</span>
+                </li>
+              </ul>
+              <div class="category-card-foot">
+                <div class="category-card-pricing">
+                  <p class="category-card-price"><strong>$90.00/</strong> day</p>
+                </div>
+                <a href="detail.html" class="btn btn-primary category-rent-btn">Rent Now</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="category-empty-state" id="empty-filter-state" hidden>
+            No cars match your current filters. Try widening your selection or resetting filters.
+          </p>
+
+          <div class="category-show-more">
+            <button type="button" class="btn btn-primary category-show-more-btn" id="show-more-btn">Show more car</button>
+            <span class="category-car-total" id="car-count-label">120 Car</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../images/Logo.svg" alt="MORENT logo" width="131" height="25">
+          <p>Our vision is to provide convenience and help increase your sales business.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3>About</h3>
+            <a href="category.html">How it works</a>
+            <a href="detail.html">Featured</a>
+            <a href="dashboard.html">Partnership</a>
+            <a href="dashboard.html">Business Relation</a>
+          </div>
+          <div class="footer-col">
+            <h3>Community</h3>
+            <a href="category.html">Events</a>
+            <a href="detail.html">Blog</a>
+            <a href="detail.html">Podcast</a>
+            <a href="checkout.html">Invite a friend</a>
+          </div>
+          <div class="footer-col">
+            <h3>Socials</h3>
+            <a href="#booking-filter-form">Discord</a>
+            <a href="#booking-filter-form">Instagram</a>
+            <a href="#booking-filter-form">Twitter</a>
+            <a href="#booking-filter-form">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>©2022 MORENT. All rights reserved</p>
+        <div class="footer-legal">
+          <a href="#booking-filter-form">Privacy &amp; Policy</a>
+          <a href="#booking-filter-form">Terms &amp; Condition</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/category.js"></script>
 </body>
 </html>
