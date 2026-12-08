@@ -1,13 +1,446 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>categories</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Rental - Category</title>
+    <link rel="stylesheet" href="../assets/css/reset.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
 
-<body>
-    
-</body>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <a href="../index.html">
+            <img src="../images/Logo.svg" alt="Car Rental Logo" />
+          </a>
+        </div>
+
+        <nav class="main-nav">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="category.html" class="nav-link">Category</a>
+          <a href="detail.html" class="nav-link">Details</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main category-page">
+      <div class="category-layout">
+        <aside class="category-sidebar">
+          <section class="category-filter">
+            <h3>TYPE</h3>
+
+            <label>
+              <input type="checkbox" checked />
+              Sport <span>(10)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" checked />
+              SUV <span>(12)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" />
+              MPV <span>(16)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" />
+              Sedan <span>(20)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" />
+              Coupe <span>(14)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" />
+              Hatchback <span>(14)</span>
+            </label>
+          </section>
+
+          <section class="category-filter">
+            <h3>CAPACITY</h3>
+
+            <label>
+              <input type="checkbox" checked />
+              2 Person <span>(10)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" />
+              4 Person <span>(14)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" />
+              6 Person <span>(12)</span>
+            </label>
+
+            <label>
+              <input type="checkbox" checked />
+              8 or More <span>(16)</span>
+            </label>
+          </section>
+
+          <section class="category-filter">
+            <h3>PRICE</h3>
+
+            <input type="range" min="0" max="100" value="80" />
+
+            <p>Max. $100.00</p>
+          </section>
+        </aside>
+
+        <div class="category-results">
+          <section class="booking-bar">
+            <form class="booking-form" action="category.html" method="get">
+              <fieldset class="booking-card">
+                <legend>Pick - Up</legend>
+
+                <div class="booking-fields">
+                  <label>
+                    Locations
+                    <select name="pickup_location">
+                      <option value="">Select your city</option>
+                      <option value="tbilisi">Tbilisi</option>
+                      <option value="batumi">Batumi</option>
+                      <option value="kutaisi">Kutaisi</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Date
+                    <input type="date" name="pickup_date" />
+                  </label>
+
+                  <label>
+                    Time
+                    <input type="time" name="pickup_time" />
+                  </label>
+                </div>
+              </fieldset>
+
+              <button
+                type="button"
+                class="btn-swap"
+                aria-label="Swap locations"
+              >
+                ⇅
+              </button>
+
+              <fieldset class="booking-card">
+                <legend>Drop - Off</legend>
+
+                <div class="booking-fields">
+                  <label>
+                    Locations
+                    <select name="dropoff_location">
+                      <option value="">Select your city</option>
+                      <option value="tbilisi">Tbilisi</option>
+                      <option value="batumi">Batumi</option>
+                      <option value="kutaisi">Kutaisi</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Date
+                    <input type="date" name="dropoff_date" />
+                  </label>
+
+                  <label>
+                    Time
+                    <input type="time" name="dropoff_time" />
+                  </label>
+                </div>
+              </fieldset>
+            </form>
+          </section>
+
+          <section class="category-cars-section">
+            <div class="category-cars-grid">
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>Koenigsegg</h3>
+                    <p class="car-type">Sport</p>
+                  </div>
+                  <span>♥</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/koenigsegg.png"
+                  alt="Koenigsegg"
+                />
+                <div class="car-specs">
+                  <span>90L</span>
+                  <span>Manual</span>
+                  <span>2 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$99.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>Nissan GT - R</h3>
+                    <p class="car-type">Sport</p>
+                  </div>
+                  <span>♡</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/nissan-gtr.png"
+                  alt="Nissan GT-R"
+                />
+                <div class="car-specs">
+                  <span>80L</span>
+                  <span>Manual</span>
+                  <span>2 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$80.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>Koenigsegg</h3>
+                    <p class="car-type">Sport</p>
+                  </div>
+                  <span>♥</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/koenigsegg.png"
+                  alt="Koenigsegg"
+                />
+                <div class="car-specs">
+                  <span>90L</span>
+                  <span>Manual</span>
+                  <span>2 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$99.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>All New Rush</h3>
+                    <p class="car-type">SUV</p>
+                  </div>
+                  <span>♡</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/all-new-rush.png"
+                  alt="All New Rush"
+                />
+                <div class="car-specs">
+                  <span>70L</span>
+                  <span>Manual</span>
+                  <span>6 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$72.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>CR - V</h3>
+                    <p class="car-type">SUV</p>
+                  </div>
+                  <span>♥</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/crv-brown.png"
+                  alt="Honda CR-V"
+                />
+                <div class="car-specs">
+                  <span>80L</span>
+                  <span>Manual</span>
+                  <span>6 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$80.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>All New Terios</h3>
+                    <p class="car-type">SUV</p>
+                  </div>
+                  <span>♡</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/all-new-terios.png"
+                  alt="All New Terios"
+                />
+                <div class="car-specs">
+                  <span>90L</span>
+                  <span>Manual</span>
+                  <span>6 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$74.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>MG ZX Exclusive</h3>
+                    <p class="car-type">Hatchback</p>
+                  </div>
+                  <span>♡</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/mg-zx-blue.png"
+                  alt="MG ZX Exclusive"
+                />
+                <div class="car-specs">
+                  <span>70L</span>
+                  <span>Electric</span>
+                  <span>4 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$76.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>New MG ZS</h3>
+                    <p class="car-type">SUV</p>
+                  </div>
+                  <span>♡</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/new-mg-zs-white.png"
+                  alt="New MG ZS"
+                />
+                <div class="car-specs">
+                  <span>80L</span>
+                  <span>Manual</span>
+                  <span>6 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$80.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+
+              <article class="car-card">
+                <div class="car-card-top">
+                  <div>
+                    <h3>MG ZX Excite</h3>
+                    <p class="car-type">Hatchback</p>
+                  </div>
+                  <span>♥</span>
+                </div>
+                <img
+                  class="car-img"
+                  src="../images/mg-zx-blue.png"
+                  alt="MG ZX Excite"
+                />
+                <div class="car-specs">
+                  <span>90L</span>
+                  <span>Electric</span>
+                  <span>4 People</span>
+                </div>
+                <div class="car-card-bottom">
+                  <p class="car-price">$74.00 <span>/ day</span></p>
+                  <a href="detail.html" class="btn btn-primary">Rent Now</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="category-show-more">
+              <button class="btn btn-primary" type="button">
+                Show more car
+              </button>
+              <span>120 Car</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img
+              src="../images/Logo.svg"
+              alt="MORENT logo"
+              width="131"
+              height="25"
+            />
+            <p>
+              Our vision is to provide convenience and help increase your sales
+              business.
+            </p>
+          </div>
+
+          <div class="footer-columns">
+            <div class="footer-col">
+              <h3>About</h3>
+              <a href="category.html">How it works</a>
+              <a href="detail.html">Featured</a>
+              <a href="dashboard.html">Partnership</a>
+              <a href="dashboard.html">Business Relation</a>
+            </div>
+            <div class="footer-col">
+              <h3>Community</h3>
+              <a href="category.html">Events</a>
+              <a href="detail.html">Blog</a>
+              <a href="detail.html">Podcast</a>
+              <a href="checkout.html">Invite a friend</a>
+            </div>
+            <div class="footer-col">
+              <h3>Socials</h3>
+              <a href="#">Discord</a>
+              <a href="#">Instagram</a>
+              <a href="#">Twitter</a>
+              <a href="#">Facebook</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>©2022 MORENT. All rights reserved</p>
+          <div class="footer-legal">
+            <a href="#booking">Privacy &amp; Policy</a>
+            <a href="#booking">Terms &amp; Condition</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
