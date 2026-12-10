@@ -1,13 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>details</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORENT — Car Details | Nissan GT-R</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
-    
-    
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="brand-logo" aria-label="MORENT Home">
+          <img src="../images/Logo.svg" alt="MORENT logo" width="131" height="25">
+        </a>
+        <form class="header-search" action="category.html" method="get">
+          <label for="detail-search-input" class="sr-only">Search cars</label>
+          <input id="detail-search-input" name="q" type="search" placeholder="Search something here">
+          <button type="submit" class="btn-filter" aria-label="Filter cars">Filter</button>
+        </form>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="category.html" class="nav-link">Cars</a>
+        <a href="detail.html" class="nav-link active" aria-current="page">Details</a>
+        <a href="checkout.html" class="nav-link">Checkout</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" aria-label="Favorites">♥</button>
+        <button type="button" class="icon-btn icon-btn--notify" aria-label="Notifications">🔔</button>
+        <button type="button" class="icon-btn" aria-label="Settings">⚙️</button>
+        <a href="dashboard.html" aria-label="User profile">
+          <img src="../images/avatar.png" alt="User profile" class="user-avatar" width="44" height="44">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="detail-shell">
+    <aside class="detail-sidebar" aria-label="Filter vehicles">
+      <div class="sidebar-panel">
+        <fieldset class="filter-group">
+          <legend class="filter-title">TYPE</legend>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="type" value="sport" checked>
+            <span class="filter-label">Sport</span>
+            <span class="filter-count">(10)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="type" value="suv" checked>
+            <span class="filter-label">SUV</span>
+            <span class="filter-count">(12)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="type" value="mpv">
+            <span class="filter-label">MPV</span>
+            <span class="filter-count">(16)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="type" value="sedan">
+            <span class="filter-label">Sedan</span>
+            <span class="filter-count">(20)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="type" value="coupe">
+            <span class="filter-label">Coupe</span>
+            <span class="filter-count">(14)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="type" value="hatchback">
+            <span class="filter-label">Hatchback</span>
+            <span class="filter-count">(14)</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-title">CAPACITY</legend>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="capacity" value="2" checked>
+            <span class="filter-label">2 Person</span>
+            <span class="filter-count">(10)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="capacity" value="4">
+            <span class="filter-label">4 Person</span>
+            <span class="filter-count">(14)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="capacity" value="6">
+            <span class="filter-label">6 Person</span>
+            <span class="filter-count">(12)</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="capacity" value="8" checked>
+            <span class="filter-label">8 or More</span>
+            <span class="filter-count">(16)</span>
+          </label>
+        </fieldset>
+
+        <div class="filter-group">
+          <label for="price-range" class="filter-title">PRICE</label>
+          <input id="price-range" class="price-slider" type="range" min="40" max="150" value="100">
+          <p class="price-limit">Max. <span id="price-limit-value">$100.00</span></p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="detail-main">
+      <section class="detail-hero-grid" aria-label="Vehicle overview">
+        <div class="car-gallery">
+          <div class="gallery-featured">
+            <div class="gallery-featured-copy">
+              <p class="gallery-banner-title">Sports car with the best design and acceleration</p>
+              <p class="gallery-banner-subtitle">Safety and comfort while driving a futuristic and elegant sports car</p>
+            </div>
+            <img id="gallery-main-img" src="../images/nissan-gtr.png" alt="Nissan GT-R silver sports car side view" class="gallery-featured-img">
+          </div>
+
+          <div class="gallery-thumbs" role="group" aria-label="Vehicle gallery previews">
+            <button type="button" class="gallery-thumb-btn is-active" aria-label="View exterior side angle" aria-pressed="true" data-src="../images/nissan-gtr.png" data-alt="Nissan GT-R silver sports car side view">
+              <img src="../images/nissan-gtr-thumb.png" alt="Nissan GT-R exterior preview">
+            </button>
+            <button type="button" class="gallery-thumb-btn gallery-thumb-btn--profile" aria-label="View close-up body angle" aria-pressed="false" data-src="../images/nissan-gtr.png" data-alt="Nissan GT-R aerodynamic body close-up">
+              <img src="../images/nissan-gtr.png" alt="Nissan GT-R profile detail">
+            </button>
+            <button type="button" class="gallery-thumb-btn gallery-thumb-btn--sport" aria-label="View sport edition preview" aria-pressed="false" data-src="../images/nissan-gtr-thumb.png" data-alt="Nissan GT-R track edition preview">
+              <img src="../images/nissan-gtr-thumb.png" alt="Nissan GT-R track edition preview">
+            </button>
+          </div>
+        </div>
+
+        <article class="car-detail-card">
+          <div class="detail-card-header">
+            <div>
+              <h1>Nissan GT - R</h1>
+              <div class="rating">
+                <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span>
+                <span class="reviews">440+ Reviewer</span>
+              </div>
+            </div>
+            <button type="button" class="btn-favorite is-active" aria-label="Toggle favorite" aria-pressed="true">♥</button>
+          </div>
+
+          <p class="detail-description">
+            Engineered for sharp handling and track-ready acceleration, the Nissan GT-R blends aerodynamic styling with confident everyday road comfort.
+          </p>
+
+          <dl class="detail-specs-grid">
+            <div class="detail-spec-item">
+              <dt>Type Car</dt>
+              <dd>Sport</dd>
+            </div>
+            <div class="detail-spec-item">
+              <dt>Capacity</dt>
+              <dd>2 Person</dd>
+            </div>
+            <div class="detail-spec-item">
+              <dt>Steering</dt>
+              <dd>Manual</dd>
+            </div>
+            <div class="detail-spec-item">
+              <dt>Gasoline</dt>
+              <dd>70L</dd>
+            </div>
+          </dl>
+
+          <div class="detail-card-footer">
+            <div>
+              <p class="detail-price"><strong>$80.00/</strong> days</p>
+              <p class="detail-old-price">$100.00</p>
+            </div>
+            <a href="checkout.html" class="btn btn-primary detail-rent-btn">Rent Now</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="reviews-section" aria-labelledby="reviews-heading">
+        <div class="reviews-header">
+          <h2 id="reviews-heading">Reviews</h2>
+          <span class="reviews-badge">13</span>
+        </div>
+
+        <div class="reviews-list">
+          <article class="review-item">
+            <div class="review-top">
+              <div class="review-author">
+                <img src="../images/avatar.png" alt="Alex Stanton" class="review-avatar" width="56" height="56">
+                <div>
+                  <h3>Alex Stanton</h3>
+                  <p class="review-role">CEO at Bukalapak</p>
+                </div>
+              </div>
+              <div class="review-meta">
+                <time datetime="2022-07-21">21 July 2022</time>
+                <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span>
+              </div>
+            </div>
+            <p class="review-text">
+              Booking through MORENT was fast and straightforward. The pricing is transparent, the vehicle fleet is well maintained, and the pickup staff were attentive and courteous throughout.
+            </p>
+          </article>
+
+          <article class="review-item">
+            <div class="review-top">
+              <div class="review-author">
+                <img src="../images/avatar.png" alt="Skylar Dias" class="review-avatar" width="56" height="56">
+                <div>
+                  <h3>Skylar Dias</h3>
+                  <p class="review-role">CEO at Amazon</p>
+                </div>
+              </div>
+              <div class="review-meta">
+                <time datetime="2022-07-20">20 July 2022</time>
+                <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span>
+              </div>
+            </div>
+            <p class="review-text">
+              MORENT made our weekend trip effortless with competitive daily rates and an impressive selection of clean, comfortable sports cars ready right on schedule.
+            </p>
+          </article>
+
+          <article class="review-item review-item--extra" hidden>
+            <div class="review-top">
+              <div class="review-author">
+                <img src="../images/avatar.png" alt="Liam Vance" class="review-avatar" width="56" height="56">
+                <div>
+                  <h3>Liam Vance</h3>
+                  <p class="review-role">Product Lead at Driftly</p>
+                </div>
+              </div>
+              <div class="review-meta">
+                <time datetime="2022-07-18">18 July 2022</time>
+                <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+            </div>
+            <p class="review-text">
+              The Nissan GT-R drove effortlessly from city streets to mountain highways, and returning the vehicle took less than five minutes.
+            </p>
+          </article>
+        </div>
+
+        <div class="reviews-footer">
+          <button type="button" class="btn-show-all" aria-expanded="false">
+            Show All <span aria-hidden="true">⌄</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="cars-section" aria-labelledby="recent-cars-heading">
+        <div class="section-header">
+          <h2 id="recent-cars-heading">Recent Car</h2>
+          <a href="category.html" class="view-all-link">View All</a>
+        </div>
+
+        <div class="detail-cars-grid">
+          <article class="car-card">
+            <div class="car-card-top">
+              <div>
+                <h3>Koenigsegg</h3>
+                <p class="car-type">Sport</p>
+              </div>
+              <button type="button" class="btn-favorite-card is-active" aria-label="Favorite Koenigsegg" aria-pressed="true">♥</button>
+            </div>
+            <img src="../images/koenigsegg.png" alt="Koenigsegg white sports car" class="car-img">
+            <ul class="car-specs">
+              <li>90L</li>
+              <li>Manual</li>
+              <li>2 People</li>
+            </ul>
+            <div class="car-card-bottom">
+              <p class="car-price"><strong>$99.00/</strong> day</p>
+              <a href="checkout.html" class="btn btn-primary">Rent Now</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card-top">
+              <div>
+                <h3>Nissan GT - R</h3>
+                <p class="car-type">Sport</p>
+              </div>
+              <button type="button" class="btn-favorite-card" aria-label="Favorite Nissan GT-R" aria-pressed="false">♡</button>
+            </div>
+            <img src="../images/nissan-gtr.png" alt="Nissan GT-R silver sports car" class="car-img">
+            <ul class="car-specs">
+              <li>80L</li>
+              <li>Manual</li>
+              <li>2 People</li>
+            </ul>
+            <div class="car-card-bottom">
+              <div>
+                <p class="car-price"><strong>$80.00/</strong> day</p>
+                <p class="car-old-price">$100.00</p>
+              </div>
+              <a href="checkout.html" class="btn btn-primary">Rent Now</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card-top">
+              <div>
+                <h3>Rolls - Royce</h3>
+                <p class="car-type">Sport</p>
+              </div>
+              <button type="button" class="btn-favorite-card" aria-label="Favorite Rolls-Royce" aria-pressed="false">♡</button>
+            </div>
+            <img src="../images/crv-black.png" alt="Rolls-Royce luxury car" class="car-img">
+            <ul class="car-specs">
+              <li>70L</li>
+              <li>Manual</li>
+              <li>4 People</li>
+            </ul>
+            <div class="car-card-bottom">
+              <p class="car-price"><strong>$96.00/</strong> day</p>
+              <a href="checkout.html" class="btn btn-primary">Rent Now</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cars-section" aria-labelledby="recommended-cars-heading">
+        <div class="section-header">
+          <h2 id="recommended-cars-heading">Recommendation Car</h2>
+          <a href="category.html" class="view-all-link">View All</a>
+        </div>
+
+        <div class="detail-cars-grid">
+          <article class="car-card">
+            <div class="car-card-top">
+              <div>
+                <h3>All New Rush</h3>
+                <p class="car-type">SUV</p>
+              </div>
+              <button type="button" class="btn-favorite-card" aria-label="Favorite All New Rush" aria-pressed="false">♡</button>
+            </div>
+            <img src="../images/all-new-rush.png" alt="All New Rush SUV" class="car-img">
+            <ul class="car-specs">
+              <li>70L</li>
+              <li>Manual</li>
+              <li>6 People</li>
+            </ul>
+            <div class="car-card-bottom">
+              <div>
+                <p class="car-price"><strong>$72.00/</strong> day</p>
+                <p class="car-old-price">$80.00</p>
+              </div>
+              <a href="checkout.html" class="btn btn-primary">Rent Now</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card-top">
+              <div>
+                <h3>CR - V</h3>
+                <p class="car-type">SUV</p>
+              </div>
+              <button type="button" class="btn-favorite-card is-active" aria-label="Favorite CR-V" aria-pressed="true">♥</button>
+            </div>
+            <img src="../images/crv-brown.png" alt="Honda CR-V brown SUV" class="car-img">
+            <ul class="car-specs">
+              <li>80L</li>
+              <li>Manual</li>
+              <li>6 People</li>
+            </ul>
+            <div class="car-card-bottom">
+              <p class="car-price"><strong>$80.00/</strong> day</p>
+              <a href="checkout.html" class="btn btn-primary">Rent Now</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card-top">
+              <div>
+                <h3>All New Terios</h3>
+                <p class="car-type">SUV</p>
+              </div>
+              <button type="button" class="btn-favorite-card" aria-label="Favorite All New Terios" aria-pressed="false">♡</button>
+            </div>
+            <img src="../images/all-new-terios.png" alt="All New Terios SUV" class="car-img">
+            <ul class="car-specs">
+              <li>90L</li>
+              <li>Manual</li>
+              <li>6 People</li>
+            </ul>
+            <div class="car-card-bottom">
+              <p class="car-price"><strong>$74.00/</strong> day</p>
+              <a href="checkout.html" class="btn btn-primary">Rent Now</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" aria-label="MORENT Home">
+            <img src="../images/Logo.svg" alt="MORENT logo" width="131" height="25">
+          </a>
+          <p>Our vision is to provide convenience and help increase your sales business.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h2>About</h2>
+            <a href="category.html">How it works</a>
+            <a href="detail.html">Featured</a>
+            <a href="dashboard.html">Partnership</a>
+            <a href="dashboard.html">Business Relation</a>
+          </div>
+          <div class="footer-col">
+            <h2>Community</h2>
+            <a href="category.html">Events</a>
+            <a href="detail.html">Blog</a>
+            <a href="detail.html">Podcast</a>
+            <a href="checkout.html">Invite a friend</a>
+          </div>
+          <div class="footer-col">
+            <h2>Socials</h2>
+            <a href="#top">Discord</a>
+            <a href="#top">Instagram</a>
+            <a href="#top">Twitter</a>
+            <a href="#top">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>©2022 MORENT. All rights reserved</p>
+        <div class="footer-legal">
+          <a href="#top">Privacy &amp; Policy</a>
+          <a href="#top">Terms &amp; Condition</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/detail.js" defer></script>
 </body>
 </html>
